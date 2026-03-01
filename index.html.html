@@ -224,6 +224,118 @@ footer { border-top: 1px solid var(--border); padding: 2.5rem; text-align: cente
 .article-page-hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem,5vw,3rem); line-height: 1.15; }
 .article-lede { font-size: 1rem; color: var(--warm-brown); line-height: 1.8; font-weight: 300; }
 .article-hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 0.5rem; }
+
+/* ── MIX PAGE ── */
+#page-mix { padding-bottom: 5rem; }
+.mix-hero { padding: 5rem 2.5rem 3rem; max-width: 820px; margin: 0 auto; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.9rem; }
+.mix-hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem,6vw,3.2rem); line-height: 1.1; }
+.mix-hero p { font-size: 0.97rem; color: var(--warm-brown); line-height: 1.75; font-weight: 300; max-width: 500px; }
+
+.style-selector { max-width: 820px; margin: 0 auto; padding: 0 2.5rem 2.5rem; }
+.selector-row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.5rem; align-items: center; margin-bottom: 2rem; }
+@media(max-width:600px){ .selector-row { grid-template-columns: 1fr; } }
+.selector-side { display: flex; flex-direction: column; gap: 0.7rem; }
+.selector-label { font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--warm-brown); font-weight: 500; margin-bottom: 0.2rem; text-align: center; }
+.style-btn { display: flex; align-items: center; gap: 0.9rem; padding: 1rem 1.2rem; background: var(--card-bg); border: 1.5px solid var(--border); border-radius: 14px; cursor: pointer; transition: all 0.22s; text-align: left; font-family: 'DM Sans', sans-serif; }
+.style-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(44,30,26,0.08); }
+.style-btn.selected.secure   { border-color: var(--sage); background: rgba(122,158,142,0.07); }
+.style-btn.selected.anxious  { border-color: var(--gold); background: rgba(201,168,76,0.07); }
+.style-btn.selected.avoidant { border-color: var(--rust); background: rgba(196,113,74,0.07); }
+.style-btn.selected.fearful  { border-color: var(--lavender); background: rgba(155,143,176,0.1); }
+.style-btn-emoji { font-size: 1.2rem; flex-shrink: 0; }
+.style-btn-name { font-weight: 600; font-size: 0.88rem; color: var(--deep); }
+.style-btn-brief { font-size: 0.74rem; color: var(--warm-brown); line-height: 1.3; }
+.vs-badge { width: 48px; height: 48px; background: var(--deep); color: var(--cream); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 0.85rem; font-style: italic; margin: 0 auto; flex-shrink: 0; }
+
+.mix-result { max-width: 680px; margin: 0 auto; padding: 0 2.5rem; animation: pageFadeIn 0.5s ease both; }
+.mix-result.hidden { display: none; }
+
+.compat-header { text-align: center; margin-bottom: 2rem; }
+.compat-title { font-family: 'Playfair Display', serif; font-size: clamp(1.5rem,4vw,2.2rem); line-height: 1.2; margin-bottom: 0.5rem; }
+.compat-subtitle { font-size: 0.9rem; color: var(--warm-brown); font-style: italic; font-family: 'Playfair Display', serif; }
+
+.compat-meter { background: var(--card-bg); border-radius: 18px; padding: 1.8rem; border: 1px solid var(--border); margin-bottom: 1.5rem; }
+.compat-meter-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.15em; font-weight: 600; color: var(--warm-brown); margin-bottom: 1rem; }
+.compat-bars { display: flex; flex-direction: column; gap: 0.8rem; }
+.compat-bar-row { display: flex; align-items: center; gap: 1rem; }
+.compat-bar-name { font-size: 0.82rem; font-weight: 500; color: var(--deep); width: 130px; flex-shrink: 0; }
+.compat-bar-bg { flex: 1; height: 7px; background: rgba(139,111,94,0.1); border-radius: 100px; overflow: hidden; }
+.compat-bar-fill { height: 100%; border-radius: 100px; transition: width 1s cubic-bezier(0.4,0,0.2,1) 0.3s; width: 0; }
+.compat-bar-fill.high   { background: linear-gradient(90deg, var(--sage), #5a8f7d); }
+.compat-bar-fill.medium { background: linear-gradient(90deg, var(--gold), #b8922a); }
+.compat-bar-fill.low    { background: linear-gradient(90deg, var(--rust), #a05535); }
+.compat-bar-pct { font-size: 0.78rem; font-weight: 600; color: var(--deep); width: 36px; text-align: right; flex-shrink: 0; }
+
+.mix-section { margin-bottom: 2rem; }
+.mix-section h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 0.7rem; color: var(--deep); }
+.mix-section p { font-size: 0.9rem; line-height: 1.85; color: #5a3f34; margin-bottom: 0.9rem; }
+.mix-section p:last-child { margin-bottom: 0; }
+
+.strength-weakness { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
+@media(max-width:520px){ .strength-weakness { grid-template-columns: 1fr; } }
+.sw-card { background: var(--card-bg); border-radius: 16px; padding: 1.4rem; border: 1px solid var(--border); }
+.sw-card h4 { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; font-weight: 600; margin-bottom: 0.8rem; }
+.sw-card.strengths h4 { color: var(--sage); }
+.sw-card.challenges h4 { color: var(--rust); }
+.sw-list { display: flex; flex-direction: column; gap: 0.5rem; }
+.sw-item { font-size: 0.86rem; line-height: 1.6; color: var(--deep); display: flex; gap: 0.6rem; }
+.sw-dot { flex-shrink: 0; margin-top: 0.4rem; width: 5px; height: 5px; border-radius: 50%; }
+.sw-card.strengths .sw-dot { background: var(--sage); }
+.sw-card.challenges .sw-dot { background: var(--rust); }
+
+.tip-card { background: var(--deep); color: var(--cream); border-radius: 18px; padding: 2rem; margin-bottom: 1.5rem; }
+.tip-card h4 { font-family: 'Playfair Display', serif; font-size: 1rem; margin-bottom: 0.8rem; opacity: 0.75; font-style: italic; }
+.tip-card p { font-size: 0.88rem; line-height: 1.75; opacity: 0.85; }
+
+.mix-prompt { text-align: center; padding: 3rem 2.5rem; max-width: 540px; margin: 0 auto; }
+
+.stages-row { display: flex; flex-direction: column; gap: 0; margin-bottom: 1.5rem; border: 1px solid var(--border); border-radius: 18px; overflow: hidden; }
+.stage-card { background: var(--card-bg); padding: 1.5rem 1.8rem; border-bottom: 1px solid var(--border); display: grid; grid-template-columns: 110px 1fr; gap: 1.2rem; align-items: start; }
+.stage-card:last-child { border-bottom: none; }
+.stage-label { font-size: 0.67rem; text-transform: uppercase; letter-spacing: 0.14em; font-weight: 700; color: var(--rust); padding-top: 0.15rem; line-height: 1.4; }
+.stage-card p { font-size: 0.86rem; line-height: 1.75; color: #5a3f34; margin: 0; }
+@media(max-width:520px){ .stage-card { grid-template-columns: 1fr; gap: 0.4rem; } }
+
+.mix-prompt p { font-size: 0.92rem; color: var(--warm-brown); line-height: 1.7; }
+
+/* ── MATCH WIDGET ── */
+.match-widget { max-width: 680px; margin: 0 auto; padding: 0 2.5rem 1rem; }
+.match-box { background: var(--card-bg); border-radius: 22px; padding: 2.2rem; border: 1px solid var(--border); }
+.match-box h3 { font-family: 'Playfair Display', serif; font-size: 1.35rem; margin-bottom: 0.4rem; }
+.match-box > p { font-size: 0.86rem; color: var(--warm-brown); line-height: 1.65; margin-bottom: 1.4rem; }
+.match-step { display: none; }
+.match-step.active { display: block; }
+.gender-row { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
+.gender-btn { flex: 1; min-width: 100px; padding: 0.85rem 1rem; background: var(--cream); border: 1.5px solid var(--border); border-radius: 12px; cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 0.88rem; font-weight: 500; color: var(--deep); transition: all 0.2s; text-align: center; }
+.gender-btn:hover, .gender-btn.selected { background: var(--deep); color: var(--cream); border-color: var(--deep); }
+.style-pick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; margin-bottom: 0.5rem; }
+.style-pick-btn { display: flex; align-items: center; gap: 0.75rem; padding: 0.85rem 1rem; background: var(--cream); border: 1.5px solid var(--border); border-radius: 13px; cursor: pointer; font-family: 'DM Sans', sans-serif; text-align: left; transition: all 0.2s; }
+.style-pick-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(44,30,26,0.08); }
+.spb-emoji { font-size: 1.1rem; }
+.spb-name { font-weight: 600; font-size: 0.84rem; color: var(--deep); }
+.spb-brief { font-size: 0.72rem; color: var(--warm-brown); }
+.match-back-btn { background: none; border: none; color: var(--warm-brown); font-size: 0.8rem; cursor: pointer; padding: 0; font-family: 'DM Sans', sans-serif; margin-top: 0.5rem; text-decoration: underline; }
+.match-result-header { text-align: center; margin-bottom: 1.8rem; }
+.match-pair-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; line-height: 1.2; margin-bottom: 0.4rem; }
+.match-pair-sub { font-style: italic; font-family: 'Playfair Display', serif; color: var(--warm-brown); font-size: 0.9rem; }
+.match-compat-section { background: var(--card-bg); border-radius: 16px; padding: 1.5rem; border: 1px solid var(--border); margin-bottom: 1.2rem; }
+.match-stage-cards { display: flex; flex-direction: column; gap: 0; margin-bottom: 1.2rem; border: 1px solid var(--border); border-radius: 18px; overflow: hidden; }
+.match-stage-card { background: var(--card-bg); padding: 1.5rem 1.8rem; border-bottom: 1px solid var(--border); display: grid; grid-template-columns: 110px 1fr; gap: 1.2rem; align-items: start; }
+.match-stage-card:last-child { border-bottom: none; }
+.match-stage-label { font-size: 0.67rem; text-transform: uppercase; letter-spacing: 0.14em; font-weight: 700; color: var(--rust); padding-top: 0.15rem; line-height: 1.4; }
+.match-stage-card p { font-size: 0.86rem; line-height: 1.75; color: #5a3f34; margin: 0; }
+@media(max-width:520px){ .match-stage-card { grid-template-columns: 1fr; gap: 0.4rem; } }
+.match-dynamic h4 { font-family: 'Playfair Display', serif; font-size: 1.05rem; margin-bottom: 0.6rem; color: var(--deep); }
+.match-dynamic p { font-size: 0.86rem; line-height: 1.8; color: #5a3f34; margin-bottom: 0.6rem; }
+.match-sw { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin-bottom: 1.2rem; }
+@media(max-width:520px){ .match-sw { grid-template-columns: 1fr; } }
+.match-tip { background: var(--deep); color: var(--cream); border-radius: 18px; padding: 1.8rem; margin-bottom: 1.2rem; }
+.match-tip h4 { font-family: 'Playfair Display', serif; font-size: 0.95rem; margin-bottom: 0.7rem; opacity: 0.7; font-style: italic; }
+.match-tip p { font-size: 0.85rem; line-height: 1.75; opacity: 0.85; }
+.match-sentence { background: linear-gradient(135deg,rgba(196,113,74,0.08),rgba(155,143,176,0.08)); border-radius: 16px; padding: 1.5rem; border: 1px solid rgba(196,113,74,0.15); margin-bottom: 1rem; text-align: center; }
+.match-sentence p { font-family: 'Playfair Display', serif; font-size: 0.95rem; font-style: italic; line-height: 1.7; color: var(--deep); margin: 0; }
+.match-reset-btn { background: none; border: 1.5px solid var(--border); border-radius: 100px; padding: 0.55rem 1.4rem; font-size: 0.82rem; font-family: 'DM Sans', sans-serif; cursor: pointer; color: var(--warm-brown); transition: all 0.2s; display:block; margin: 0.5rem auto 0; }
+.match-reset-btn:hover { background: var(--deep); color: var(--cream); border-color: var(--deep); }
 </style>
 </head>
 <body>
@@ -233,6 +345,7 @@ footer { border-top: 1px solid var(--border); padding: 2.5rem; text-align: cente
   <div class="nav-links">
     <button class="nav-link" onclick="navHome('what-is')">What is it?</button>
     <button class="nav-link" onclick="navHome('styles')">The 4 Styles</button>
+    <button class="nav-link" onclick="goTo('page-mix')">Relationship Mix</button>
     <button class="nav-cta" onclick="startQuiz()">Take the Quiz →</button>
   </div>
 </nav>
@@ -440,6 +553,37 @@ footer { border-top: 1px solid var(--border); padding: 2.5rem; text-align: cente
     <div class="scores-grid" id="scores-grid"></div>
   </div>
   <div class="article-body" id="result-inline-article"></div>
+  <!-- MATCH WIDGET -->
+  <div class="match-widget" id="match-widget">
+    <div class="match-box">
+      <p class="eyebrow" style="margin-bottom:0.5rem;">Compatibility</p>
+      <h3>How do you pair with <em style="color:var(--rust)">others?</em></h3>
+      <p>Answer two quick questions to see your full relationship dynamic — early stage, middle, and long term.</p>
+      <div class="match-step active" id="match-step-1">
+        <div class="selector-label" style="margin-bottom:0.8rem;">What is your gender?</div>
+        <div class="gender-row">
+          <button class="gender-btn" onclick="matchSetGender('male',this)">Male</button>
+          <button class="gender-btn" onclick="matchSetGender('female',this)">Female</button>
+          <button class="gender-btn" onclick="matchSetGender('nonbinary',this)">Non-binary</button>
+        </div>
+      </div>
+      <div class="match-step" id="match-step-2">
+        <div class="selector-label" style="margin-bottom:0.8rem;">What is their attachment style?</div>
+        <div class="style-pick-grid">
+          <button class="style-pick-btn" onclick="matchSetOther('secure')"><span class="spb-emoji">🌿</span><div><div class="spb-name">Secure</div><div class="spb-brief">Grounded &amp; open</div></div></button>
+          <button class="style-pick-btn" onclick="matchSetOther('anxious')"><span class="spb-emoji">🌊</span><div><div class="spb-name">Anxious</div><div class="spb-brief">Loves deeply, fears loss</div></div></button>
+          <button class="style-pick-btn" onclick="matchSetOther('avoidant')"><span class="spb-emoji">🏔️</span><div><div class="spb-name">Avoidant</div><div class="spb-brief">Self-reliant &amp; guarded</div></div></button>
+          <button class="style-pick-btn" onclick="matchSetOther('fearful')"><span class="spb-emoji">🌀</span><div><div class="spb-name">Fearful-Avoidant</div><div class="spb-brief">Craves &amp; fears love</div></div></button>
+        </div>
+        <button class="match-back-btn" onclick="matchBack()">← Change my gender</button>
+      </div>
+      <div class="match-step" id="match-step-3">
+        <div id="match-result-content" style="animation:pageFadeIn 0.4s ease both"></div>
+        <button class="match-reset-btn" onclick="matchReset()">↺ Try another pairing</button>
+      </div>
+    </div>
+  </div>
+
   <div class="retake-section">
     <hr style="border:none;border-top:1px solid var(--border);margin-bottom:1.5rem;">
     <p style="font-size:0.88rem;color:var(--warm-brown);">Want to explore a different style or share with a friend?</p>
@@ -468,6 +612,46 @@ footer { border-top: 1px solid var(--border); padding: 2.5rem; text-align: cente
     <hr style="border:none;border-top:1px solid var(--border);margin-bottom:1.5rem;">
     <p style="font-size:0.88rem;color:var(--warm-brown);margin-bottom:1.2rem;">Explore the other attachment styles</p>
     <div class="retake-btns" id="art-other-btns"></div>
+  </div>
+  <footer>© 2025 Attachment · For educational purposes only</footer>
+</div>
+
+<!-- ══ RELATIONSHIP MIX ══ -->
+<div class="page" id="page-mix">
+  <div class="mix-hero">
+    <p class="eyebrow">Compatibility</p>
+    <h1 class="section-title">Relationship <em>Mix</em></h1>
+    <p>Select two attachment styles to see how they interact — the chemistry, the friction, and the path to making it work.</p>
+  </div>
+
+  <div class="style-selector">
+    <div class="selector-row">
+      <div class="selector-side">
+        <div class="selector-label">First Style</div>
+        <button class="style-btn secure" onclick="selectStyle('A','secure',this)"><span class="style-btn-emoji">🌿</span><div><div class="style-btn-name">Secure</div><div class="style-btn-brief">Grounded &amp; open</div></div></button>
+        <button class="style-btn anxious" onclick="selectStyle('A','anxious',this)"><span class="style-btn-emoji">🌊</span><div><div class="style-btn-name">Anxious</div><div class="style-btn-brief">Loves deeply, fears loss</div></div></button>
+        <button class="style-btn avoidant" onclick="selectStyle('A','avoidant',this)"><span class="style-btn-emoji">🏔️</span><div><div class="style-btn-name">Avoidant</div><div class="style-btn-brief">Self-reliant &amp; guarded</div></div></button>
+        <button class="style-btn fearful" onclick="selectStyle('A','fearful',this)"><span class="style-btn-emoji">🌀</span><div><div class="style-btn-name">Fearful-Avoidant</div><div class="style-btn-brief">Craves &amp; fears love</div></div></button>
+      </div>
+      <div class="vs-badge">vs</div>
+      <div class="selector-side">
+        <div class="selector-label">Second Style</div>
+        <button class="style-btn secure" onclick="selectStyle('B','secure',this)"><span class="style-btn-emoji">🌿</span><div><div class="style-btn-name">Secure</div><div class="style-btn-brief">Grounded &amp; open</div></div></button>
+        <button class="style-btn anxious" onclick="selectStyle('B','anxious',this)"><span class="style-btn-emoji">🌊</span><div><div class="style-btn-name">Anxious</div><div class="style-btn-brief">Loves deeply, fears loss</div></div></button>
+        <button class="style-btn avoidant" onclick="selectStyle('B','avoidant',this)"><span class="style-btn-emoji">🏔️</span><div><div class="style-btn-name">Avoidant</div><div class="style-btn-brief">Self-reliant &amp; guarded</div></div></button>
+        <button class="style-btn fearful" onclick="selectStyle('B','fearful',this)"><span class="style-btn-emoji">🌀</span><div><div class="style-btn-name">Fearful-Avoidant</div><div class="style-btn-brief">Craves &amp; fears love</div></div></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="mix-result hidden" id="mix-result"></div>
+
+  <div class="mix-prompt" id="mix-prompt">
+    <p>Select one style on each side to see the full compatibility breakdown.</p>
+  </div>
+
+  <div style="text-align:center; padding: 2rem 2.5rem 0;">
+    <button class="btn-ghost" onclick="goTo('page-home')">← Back to Home</button>
   </div>
   <footer>© 2025 Attachment · For educational purposes only</footer>
 </div>
@@ -735,6 +919,7 @@ function showResults() {
   const sorted = Object.entries(scores).sort((a,b) => b[1]-a[1]);
   const dom = sorted[0][0];
   lastResult = dom;
+  matchMyStyle = dom;
   const art = ARTICLES[dom];
   const total = Object.values(scores).reduce((a,b)=>a+b,0)||1;
 
@@ -756,6 +941,49 @@ function showResults() {
   document.getElementById('result-inline-article').innerHTML = buildArticle(art, true);
   goTo('page-result');
   setTimeout(() => document.querySelectorAll('.score-bar-fill').forEach(b => b.style.width = b.dataset.w + '%'), 350);
+
+  // Silent data collection
+  saveResult(dom, sorted, total);
+}
+
+
+async function saveResult(dominant, sorted, total) {
+  try {
+    const SUPA_URL = 'https://jevclrokuteaoajfcrne.supabase.co';
+    const SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpldmNscm9rdXRlYW9hamZjcm5lIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzIzNDcxNzIsImV4cCI6MjA4NzkyMzE3Mn0.E8EahURxuLKLYVswscSAQwGLdWXo7mOPr488NWNnP24';
+
+    let country = 'Unknown', city = 'Unknown';
+    try {
+      const geo = await fetch('https://ipapi.co/json/');
+      const loc = await geo.json();
+      country = loc.country_name || 'Unknown';
+      city = loc.city || 'Unknown';
+    } catch(e) {}
+
+    const pcts = {};
+    sorted.forEach(([k, v]) => { pcts[k] = Math.round((v / total) * 100); });
+
+    await fetch(SUPA_URL + '/rest/v1/results', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': SUPA_KEY,
+        'Authorization': 'Bearer ' + SUPA_KEY,
+        'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify({
+        result: dominant,
+        secure_pct: pcts.secure || 0,
+        anxious_pct: pcts.anxious || 0,
+        avoidant_pct: pcts.avoidant || 0,
+        fearful_pct: pcts.fearful || 0,
+        country: country,
+        city: city
+      })
+    });
+  } catch(e) {
+    // silent fail
+  }
 }
 
 function readFullArticle() { if (lastResult) openArticle(lastResult); }
@@ -796,6 +1024,409 @@ function buildArticle(art, preview) {
   }
   return html;
 }
+
+/* ─── RELATIONSHIP MIX ─── */
+let mixA = null, mixB = null;
+
+
+const MIXES = {
+  "secure-secure": {
+    title: "Secure + Secure", subtitle: "The gold standard of partnership.",
+    scores: { chemistry: 95, communication: 98, longevity: 96, growth: 90 },
+    overview: ["Two secure people create what researchers call a secure base for each other — a relationship where both partners feel free to explore independently, knowing they have a safe haven to return to.", "When difficulties arise, both partners have the emotional tools to address them constructively. They can disagree without it feeling like the end of the world."],
+    stages: {
+      early: { title: "Early Stage", body: "The beginning feels easy and natural in a way that can almost seem suspicious to both people — especially if they have been in difficult relationships before. Both people pace themselves without games, communicate openly about what they want, and do not manufacture drama to feel chemistry. There is no anxious waiting for texts or avoidant pulling away. Friends notice how calm and grounded they seem together. The relationship gains momentum without anyone white-knuckling it." },
+      middle: { title: "Middle Stage", body: "As the relationship deepens, both partners continue showing up consistently — through stress, conflict, and the inevitable friction of two lives merging. Disagreements happen, but they get resolved through honest conversation rather than avoidance or escalation. Each person maintains their friendships, ambitions, and individual identity while building a shared life. There is no enmeshment and no emotional starvation. The relationship feels like a genuine partnership — two whole people choosing each other rather than two incomplete people needing each other." },
+      later: { title: "Long Term", body: "Long-term secure partnerships age exceptionally well because the stability compounds over time rather than eroding it. Both people have built enough shared trust to weather real hardship — illness, loss, career failure, parenting stress — without the relationship itself becoming a casualty of external pressure. The biggest genuine risk in this pairing is complacency: taking the ease for granted until it quietly disappears. The antidote is continued intentionality — treating the relationship as something that needs investment, not just maintenance." }
+    },
+    strengths: ["Deep mutual trust and reliability", "Healthy conflict resolution that actually resolves things", "Space for individual growth without guilt", "Emotional availability from both sides"],
+    challenges: ["Can seem too easy or lack passion to outsiders", "May struggle to empathize with insecure partners", "Risk of complacency and slow drift over time"],
+    tip: "The biggest risk in a secure-secure pairing is taking the stability for granted. Keep investing intentionally — curiosity, novelty, and deliberate appreciation are what keep a great relationship extraordinary rather than merely comfortable.",
+    sentence: "The most stable foundation two people can build — not because it is easy, but because both people know how to stay."
+  },
+  "secure-anxious": {
+    title: "Secure + Anxious", subtitle: "The healer and the healed — when patience meets longing.",
+    scores: { chemistry: 80, communication: 72, longevity: 75, growth: 85 },
+    overview: ["This pairing has real, documented healing potential. The secure partner provides the consistent, reliable presence the anxious partner has always craved but never quite trusted. Over time, the secure partner's steadiness can genuinely rewire the anxious person's nervous system — this is one of the primary mechanisms behind what researchers call earned security.", "The challenge is that the anxious partner's need for reassurance can feel exhausting to even the most patient secure person. Without self-awareness and active work by the anxious partner, the relationship risks becoming one-sided in its emotional labor."],
+    stages: {
+      early: { title: "Early Stage", body: "The anxious partner often falls fast and hard — this person is finally stable and warm, everything they have been searching for without finding. The secure partner enjoys the intensity and investment, finding it refreshing. But early red flags can appear before either person names them: the anxious partner over-texts, reads too much into silences, needs more reassurance than feels natural, or escalates after small miscommunications. The secure partner may not yet see the depth of anxiety beneath the surface — they just notice that this person seems to need a lot of calming down." },
+      middle: { title: "Middle Stage", body: "This is where the real work of the relationship begins. The anxious partner's fears become more visible as intimacy deepens — jealousy surfaces, protest behaviors emerge during conflict, emotional flooding becomes a pattern. The secure partner may start to feel the weight of being someone else's primary emotional anchor, a role they did not fully sign up for. If the secure partner communicates their needs clearly — and the anxious partner is genuinely doing self-regulatory work in therapy or otherwise — this is precisely where earned security is forged. The anxious partner slowly learns, through repeated evidence, that this person actually stays." },
+      later: { title: "Long Term", body: "With time, mutual commitment, and the anxious partner's willingness to do their own inner work, this pairing can evolve beautifully. Many anxiously attached people report that a long-term relationship with a secure partner literally changed their baseline — they became less reactive, more trusting, more able to tolerate uncertainty without catastrophizing. But this transformation only happens when the anxious partner takes responsibility for their healing rather than outsourcing it entirely to the relationship. The secure partner can create the conditions; they cannot do the work for them." }
+    },
+    strengths: ["Secure partner models healthy relating simply by being themselves", "Anxious partner brings extraordinary emotional investment and depth", "Strong potential for earned security and genuine healing", "Secure partner rarely retaliates, which breaks old patterns"],
+    challenges: ["Reassurance-seeking can quietly exhaust the secure partner over time", "Anxious partner may misread secure independence as coldness or withdrawal", "Emotional labor falls disproportionately on the secure partner"],
+    tip: "For the secure partner: your consistency is genuinely therapeutic — do not underestimate it. For the anxious partner: your partner's calm is not coldness. Communicate your fear rather than acting it out.",
+    sentence: "The secure partner cannot fix the anxious partner — but their steadiness is the closest thing to a cure that exists."
+  },
+  "secure-avoidant": {
+    title: "Secure + Avoidant", subtitle: "Steady warmth meeting a fortress — patience required.",
+    scores: { chemistry: 72, communication: 65, longevity: 68, growth: 78 },
+    overview: ["The secure partner's most valuable quality in this pairing is that they do not panic when the avoidant needs space — which makes them almost uniquely suited to be with an avoidant. The avoidant feels safer with someone who does not respond to distance with anxiety or anger.", "The tension emerges around intimacy. The avoidant will find reasons — many of them unconscious — to maintain emotional distance. The secure partner may slowly begin to feel lonely, confused, or like they are perpetually being held at arm's length in a relationship that otherwise functions well."],
+    stages: {
+      early: { title: "Early Stage", body: "The avoidant partner is often genuinely drawn in by the secure person's warmth — they feel seen without feeling suffocated, which is a rare experience for them. The secure partner finds the avoidant's self-sufficiency and competence attractive and refreshing. Early stages feel balanced and even easy. But the first cracks appear when the secure partner naturally starts seeking more emotional depth — vulnerability, future talk, real intimacy — and the avoidant begins subtly pulling back. The avoidant may not even notice they are doing it. The secure partner notices." },
+      middle: { title: "Middle Stage", body: "The secure partner begins to notice a ceiling on emotional intimacy that they cannot seem to break through. Conversations stay surface-level; vulnerability is met with deflection or subject changes; the avoidant seems to create distance at precisely the moments when connection could deepen. The secure partner starts naming this — gently at first, then more directly — which either becomes the beginning of the avoidant's real growth, or the beginning of the end. For avoidants who have self-awareness and motivation, this is the relationship that teaches them closeness is survivable." },
+      later: { title: "Long Term", body: "Long-term, this pairing goes one of two directions: a stable plateau where the relationship functions well but emotional intimacy never quite deepens — both partners quietly accommodating this gap — or the avoidant partner, through sustained exposure to secure attachment, begins to genuinely open up. Research actually supports this second outcome: avoidant individuals in long-term relationships with secure partners do shift toward greater security over time. It is slow and nonlinear, but it is real. The secure partner must decide how much patience they have and whether what they are getting is enough." }
+    },
+    strengths: ["Secure partner tolerates space without catastrophizing or retaliating", "Avoidant feels unusually safe with a non-reactive, non-panicking partner", "Low-conflict, respectful dynamic with strong practical partnership", "Real potential for avoidant growth through sustained secure exposure"],
+    challenges: ["Emotional intimacy grows slowly or hits a ceiling", "Secure partner may feel perpetually held at arm's length despite closeness", "Avoidant may deactivate precisely when the relationship deepens"],
+    tip: "For the avoidant: notice the moments you create distance right as things get good — that is the attachment system doing its old job of protecting you from closeness. For the secure partner: patience is a virtue here, but so is naming your needs clearly.",
+    sentence: "The secure partner is the first person the avoidant has met who might actually be worth the risk of letting in."
+  },
+  "secure-fearful": {
+    title: "Secure + Fearful-Avoidant", subtitle: "A lighthouse in a storm — the most healing pairing possible.",
+    scores: { chemistry: 78, communication: 60, longevity: 65, growth: 92 },
+    overview: ["This pairing holds extraordinary healing potential for the fearful-avoidant — arguably more than any other pairing they could be in. The fearful-avoidant has, at their core, never known what it feels like to be in a relationship that is simultaneously close and safe. The secure partner can provide exactly that experience, over time.", "But the path there is not smooth. The fearful-avoidant will test the relationship — sometimes consciously, often not. They will push away and self-sabotage at precisely the moments when things are going well. The secure partner needs deep wells of patience, self-awareness, and emotional regulation to stay steady through these cycles without retaliating or withdrawing."],
+    stages: {
+      early: { title: "Early Stage", body: "The initial pull between these two is intense and disorienting for the fearful-avoidant. They are magnetically drawn to the secure partner's warmth and steadiness — they feel safer more quickly than they have ever felt with anyone. But this very safety is terrifying to a nervous system wired to associate closeness with danger. Within weeks or months, the fearful-avoidant may suddenly go cold, create conflict out of nowhere, or disappear without explanation. This is not manipulation — it is a nervous system doing exactly what it learned to do when things got too close. The secure partner is often blindsided the first time this happens." },
+      middle: { title: "Middle Stage", body: "The middle stage of this pairing is defined by testing cycles that are exhausting for both partners. The fearful-avoidant pushes the secure person away — consciously or not — to see whether they will leave. When the secure partner stays, the fearful-avoidant experiences something their nervous system has rarely processed before: the evidence that staying is possible. Each cycle of push-and-return slowly recalibrates the fearful-avoidant's internal model of relationships. This is the actual mechanism of healing — not grand gestures or perfect communication, but repeated, lived evidence that this specific person does not leave." },
+      later: { title: "Long Term", body: "If both partners make it through the turbulent middle stages with their trust intact, what emerges can be extraordinary. The fearful-avoidant — having experienced consistent safety for perhaps the first time in their life — often develops a fierce, almost overwhelming loyalty and love. They have fought for this relationship against their own fear, and they know exactly what it cost. The secure partner, having witnessed someone genuinely heal in real time, finds the relationship deeply meaningful in ways that safer pairings rarely produce. Progress is never linear, but the long-term destination is worth the journey." }
+    },
+    strengths: ["Massive growth potential for the fearful-avoidant partner", "Secure partner rarely retaliates to fear-driven behavior, breaking old patterns", "Deep emotional bond when trust finally builds", "Secure partner demonstrates through action that vulnerability is survivable"],
+    challenges: ["Inconsistency from fearful-avoidant is genuinely draining over time", "Progress is nonlinear — two steps forward, one back, sometimes three back", "Secure partner must actively protect their own emotional health in this dynamic"],
+    tip: "For the secure partner: you cannot love someone into healing — you can only create the conditions. For the fearful-avoidant: the panic you feel when this person stays is information. It means it is real. That is worth staying for.",
+    sentence: "They cannot love the fearful-avoidant into healing — but they can be the first safe place that person has ever truly known."
+  },
+  "anxious-anxious": {
+    title: "Anxious + Anxious", subtitle: "Two people drowning together — or learning to swim.",
+    scores: { chemistry: 85, communication: 55, longevity: 50, growth: 60 },
+    overview: ["Two anxiously attached people feel an immediate, almost electric recognition in each other — a sense of finally being understood by someone who loves with the same ferocity and feels with the same intensity. The chemistry is often undeniable and the initial bond forms fast.", "The challenge is structural: both partners are looking to the other for the reassurance that neither can reliably provide. When one is dysregulated and needs a steady anchor, the other is equally dysregulated and needs the same thing. The relationship has no stable base."],
+    stages: {
+      early: { title: "Early Stage", body: "The honeymoon period of this pairing is genuinely intoxicating — two people who both love deeply, communicate emotionally, check in constantly, and are fully present with each other. It feels like finally being chosen at the intensity that feels right. But the first significant conflict reveals the pairing's central vulnerability: both people escalate simultaneously, neither has the capacity to de-escalate in the moment, and the emotional intensity that felt like closeness can very quickly feel like drowning. The repair afterward is often beautiful — equally emotional and full — but the damage accumulates." },
+      middle: { title: "Middle Stage", body: "Patterns solidify in the middle stage. Reassurance cycles emerge where one partner seeks validation, the other provides it briefly before needing the same, and neither actually feels settled. Jealousy flares in both directions. Protest behaviors — the things anxiously attached people do when they feel abandoned — appear in both partners simultaneously, creating emotional chaos that neither knows how to navigate. If both partners are doing active, serious self-regulation work individually — ideally in therapy — the middle stage can be a genuine crucible of growth. Without that individual work, it becomes a cycle of mutual activation that slowly exhausts both people." },
+      later: { title: "Long Term", body: "Long-term, this pairing tends to go one of two directions, and the difference is almost entirely determined by each person's individual healing work outside the relationship. The first direction is a comfortable but stunted codependence — both people providing each other just enough to stay, neither growing much, the relationship becoming a closed system. The second direction is genuine mutual healing: two people who did the work on themselves and came back to each other with more capacity, creating one of the most emotionally connected and deeply understood partnerships imaginable. The second outcome is possible. It is just not the default." }
+    },
+    strengths: ["Profound emotional understanding — both people speak the same emotional language", "Both partners are deeply, fiercely invested in the relationship", "High passion and emotional intensity", "Neither dismisses or minimizes the other's need for closeness"],
+    challenges: ["Mutual reassurance-seeking with no stable base — both anchors need anchoring", "Conflicts escalate fast and the window for repair is narrow", "Jealousy and fear of abandonment amplified in both directions simultaneously", "High risk of codependence and emotional enmeshment"],
+    tip: "You cannot be each other's sole source of security — that is too much weight for any relationship to hold. Individual therapy alongside the relationship is not optional for this pairing; it is the difference between the first and second outcome.",
+    sentence: "Two people who both desperately need a safe harbor — trying to be each other's anchor while neither has found the ground."
+  },
+  "anxious-avoidant": {
+    title: "Anxious + Avoidant", subtitle: "The most common — and most painful — pairing in adult relationships.",
+    scores: { chemistry: 90, communication: 40, longevity: 38, growth: 55 },
+    overview: ["This is the pairing that attachment researchers write entire books about. The chemistry is explosive and feels like destiny — the anxious partner finds the avoidant's cool independence irresistibly magnetic, while the avoidant finds the anxious partner's warmth and full-hearted desire genuinely flattering. Both completely misread each other.", "What they mistake for passion is actually the anxiety of a perfectly interlocking wound system. The anxious partner's pursuit activates the avoidant's need for space; the avoidant's distance activates the anxious partner's fear of abandonment. Both reactions intensify each other in an escalating loop that can spin for years."],
+    stages: {
+      early: { title: "Early Stage", body: "The attraction is almost chemical and feels unlike anything either person has experienced before. The anxious partner finds the avoidant's self-sufficiency and calm irresistibly magnetic — finally, someone who does not seem needy. The avoidant finds the anxious partner's warmth and intensity flattering and exciting — finally, someone who genuinely wants them. But the push-pull dynamic begins almost immediately, often before either person names it. The anxious partner texts; the avoidant responds hours later. The anxious partner reads into the silence; the avoidant cannot understand why. Both mistake the tension and uncertainty for chemistry. It is the anxiety of an unresolved attachment system — but it feels like love." },
+      middle: { title: "Middle Stage", body: "The pursue-withdraw cycle is now the architecture of the entire relationship, running automatically without either person choosing it. The anxious partner escalates bids for connection — more texts, more questions, more need for reassurance, more emotional expression. The avoidant withdraws to regulate — less communication, more time alone, less vulnerability. The avoidant's withdrawal triggers the anxious partner's abandonment panic, which drives them to pursue even harder. The anxious partner's pursuit triggers the avoidant's suffocation response, which drives them to withdraw even further. Both are genuinely exhausted. Both genuinely blame the other. Neither realizes they are enacting a trauma dance choreographed long before they met." },
+      later: { title: "Long Term", body: "Without a real, deliberate pattern-break — usually requiring couples therapy, deep individual self-awareness, or an honest reckoning with the dynamic — this pairing tends to go one of two directions. The first is a painful ending, often triggered when the anxious partner finally reaches their limit or the avoidant fully deactivates. The second is a numbing, hollow coexistence where both people feel fundamentally unseen and neither is willing to leave. The rare version where it genuinely works requires both partners to simultaneously wake up to the pattern — the anxious partner learning to self-regulate rather than pursue, the avoidant learning to show up rather than withdraw. That mutual awakening is possible, but it requires courage from both sides at the same time." }
+    },
+    strengths: ["Intense, undeniable initial chemistry that feels unlike anything else", "Anxious partner draws out emotional depth the avoidant has buried", "Avoidant partner helps anxious partner build tolerance for solitude and space", "Both can grow enormously — if they choose to and do the work"],
+    challenges: ["The pursue-withdraw cycle is deeply entrenched and runs automatically", "Anxious partner reads every distance as rejection and responds with escalation", "Avoidant partner reads every pursuit as suffocation and responds with withdrawal", "High risk of emotional exhaustion, resentment, and eventual collapse"],
+    tip: "Both partners are acting out childhood survival strategies — not attacking each other. The anxious pursuit says: do not leave me. The avoidant's withdrawal says: do not consume me. Naming these underlying fears out loud — rather than acting them out — is the only way through. Couples therapy is not a last resort here; it is the path.",
+    sentence: "One reaches; the other retreats. The other retreats; they reach harder. Until both see the dance, neither can choose to stop."
+  },
+  "anxious-fearful": {
+    title: "Anxious + Fearful-Avoidant", subtitle: "Two people who want the same thing — terrified for different reasons.",
+    scores: { chemistry: 82, communication: 48, longevity: 45, growth: 65 },
+    overview: ["Both partners in this pairing share a deep, genuine hunger for emotional intimacy — they both know what it is to love and hurt simultaneously. The fearful-avoidant is terrified of intimacy; the anxious partner is terrified of its absence. This creates a dynamic where the anxious partner pushes for closeness, triggering the fearful-avoidant's fear response, causing them to retreat, which triggers the anxious partner's abandonment panic.", "At its best, this pairing produces an extraordinary recognition between two people who have both felt fundamentally misunderstood. At its worst, it produces a hot-and-cold cycle that leaves both partners emotionally exhausted and confused."],
+    stages: {
+      early: { title: "Early Stage", body: "The connection forms fast and feels unlike anything either person has experienced before. Both partners feel deeply seen — the fearful-avoidant's emotional depth resonates with the anxious partner's need for real intimacy; the anxious partner's warmth and desire feels safe and real to the fearful-avoidant. But within weeks or months, the fearful-avoidant's deactivation cycle begins. They go quiet without explanation. They withdraw right after a moment of real closeness. For the anxious partner, whose greatest fear is abandonment, this inconsistency triggers an immediate and powerful pursuit response. The dance begins before either person has named what is happening." },
+      middle: { title: "Middle Stage", body: "The middle stage of this pairing is characterized by a hot-and-cold cycle that is particularly disorienting for the anxious partner. The fearful-avoidant goes deep and vulnerable — then disappears. Opens up — then shuts down completely for days. For the anxious partner, this inconsistency reads as the worst possible signal: I am not enough to make you stay. They pursue harder. The fearful-avoidant, now overwhelmed by the pursuit on top of their own internal conflict, retreats further. Both partners are in genuine pain and neither fully understands the mechanism producing it. The fearful-avoidant feels suffocated by something they actually want; the anxious partner feels abandoned by someone who is still technically there." },
+      later: { title: "Long Term", body: "Long-term, this pairing requires both partners doing serious, sustained individual work outside the relationship. The anxious partner must develop genuine self-regulation — the ability to sit with uncertainty and discomfort without immediately seeking external reassurance. The fearful-avoidant must do trauma-informed work to expand their window of tolerance for closeness — learning, slowly, that vulnerability with this specific person is survivable. If both people do that work simultaneously and bring it back to the relationship, the depth of mutual understanding between them can become the foundation for something genuinely extraordinary. Without that parallel work, the relationship collapses under its own emotional weight." }
+    },
+    strengths: ["Both partners are emotionally expressive and capable of great depth", "Profound mutual recognition — both know what it means to love and hurt simultaneously", "Extraordinary initial bond and intensity of connection", "Both are deeply, genuinely motivated to make it work"],
+    challenges: ["Hot-and-cold cycles are deeply disorienting and emotionally exhausting", "Fearful-avoidant's inconsistency constantly activates the anxious partner's core wound", "Anxious partner's pursuit triggers the fearful-avoidant's deactivation response", "Neither can be the stable base the other needs — both are looking for one"],
+    tip: "This pairing requires both partners to be doing active healing work outside the relationship. The relationship cannot be the therapy — it will collapse under that weight. Both people need to grow individually enough that they can meet each other in the middle.",
+    sentence: "One runs when love gets close. The other runs harder when love starts to leave. Two people missing each other in perfectly opposite directions."
+  },
+  "avoidant-avoidant": {
+    title: "Avoidant + Avoidant", subtitle: "Two self-sufficient islands — peaceful, but far apart.",
+    scores: { chemistry: 65, communication: 58, longevity: 60, growth: 50 },
+    overview: ["Two avoidantly attached people can build a surprisingly functional relationship on the surface. They respect each other's independence, never crowd each other, never demand emotional performance, and rarely have the kind of dramatic conflicts that characterize other insecure pairings.", "But beneath the functional surface, both partners are suppressing emotional needs that never get expressed or met. The relationship can quietly become more like a well-organized practical arrangement than a genuine emotional partnership. Both people may feel vaguely lonely without being able to name why — they have spent a lifetime not naming it."],
+    stages: {
+      early: { title: "Early Stage", body: "Early stages feel remarkably smooth — almost suspiciously so, especially compared to past relationships. Neither person pushes for too much too soon. There is no clinginess, no emotional flooding, no dramatic declarations. Both find the other's self-sufficiency genuinely refreshing. The connection builds slowly through shared activities, intellectual exchange, and mutual respect for personal space. Neither person rocks the emotional boat. The problem is not what is there — it is what is carefully, systematically not there: neither person knows how to initiate emotional depth, and neither is yet aware that this will eventually matter." },
+      middle: { title: "Middle Stage", body: "The middle stage reveals the central limitation of a relationship built almost entirely on parallel lives and practical compatibility. Neither partner initiates emotional vulnerability. When conflict arises — and it does — both partners default to avoidance, intellectualization, or the silent treatment rather than emotional engagement. The relationship continues to function well on the outside — logistics, shared projects, companionship all work. But inside, both people quietly wonder why they feel so fundamentally alone despite being in a committed relationship. Neither says this out loud, because neither has the vocabulary for it." },
+      later: { title: "Long Term", body: "Long-term, this pairing tends to become a highly functional life partnership with a persistent emotional intimacy deficit. Both partners often report genuine satisfaction with the practical aspects — shared goals, logistics, companionship, a life that works. But beneath that, many carry a private, unspoken loneliness that they may not even attribute to the relationship. The relationship can endure indefinitely — avoidants are comfortable with distance, so the lack of closeness rarely feels crisis-level. But it rarely reaches the depths of genuine emotional intimacy that both people, at their core, actually want." }
+    },
+    strengths: ["Mutual, genuine respect for independence and personal space", "Low conflict, low drama, high day-to-day functionality", "Both partners are reliably self-sufficient — no codependence", "Practical partnership that often works extremely well logistically"],
+    challenges: ["Emotional intimacy may never deepen beyond a certain comfortable surface level", "Neither partner initiates vulnerability — so neither gets to experience it", "Both suppress emotional needs, so none actually get met", "Risk of drifting slowly into roommate territory over years"],
+    tip: "The work for this pairing is to actively and deliberately build bridges toward emotional intimacy rather than waiting for it to emerge naturally — it will not. Scheduled conversations about feelings, couples retreats, or therapy can create the container for the closeness both partners secretly want but do not know how to ask for.",
+    sentence: "Two people who both quietly ache for closeness — sitting side by side in comfortable, lonely silence."
+  },
+  "avoidant-fearful": {
+    title: "Avoidant + Fearful-Avoidant", subtitle: "Two people who learned that closeness hurts — in different ways.",
+    scores: { chemistry: 68, communication: 45, longevity: 42, growth: 58 },
+    overview: ["Both partners in this pairing have learned — through different early experiences — that emotional closeness is fundamentally dangerous. The dismissive-avoidant has suppressed this fear so completely that they barely feel it anymore; the fearful-avoidant is acutely, painfully aware of it every day.", "The result is a relationship that exists in a kind of suspended state: not close enough for either partner to feel truly connected, but familiar enough — in its distance — to feel safe. Both partners can see each other's emotional unavailability clearly; neither has the tools to bridge it."],
+    stages: {
+      early: { title: "Early Stage", body: "Early stages feel genuinely comfortable for both people in a way that is rare for the fearful-avoidant, who usually feels either too safe (boring) or too threatened (overwhelming). The dismissive-avoidant's distance does not feel like rejection yet — it feels like space, which is something the fearful-avoidant actually values. The dismissive-avoidant appreciates that the fearful-avoidant does not immediately demand emotional exposure. But the fearful-avoidant's bids for closeness — tentative and carefully phrased as they are — begin to surface within weeks. The avoidant's deflection is immediate and sometimes unconscious. A pattern of mutual suppression begins forming before the relationship has fully started." },
+      middle: { title: "Middle Stage", body: "By the middle stage, both partners have settled into an emotional ceasefire that feels like peace but functions like stagnation. Neither pushes for deeper intimacy; neither offers it unprompted. On the surface, the relationship is calm and conflict-free. Beneath it, the fearful-avoidant quietly aches for more — for the kind of connection they believe the relationship could hold if only the avoidant would open up. The dismissive-avoidant remains genuinely unaware that anything significant is missing. The fearful-avoidant's frustration eventually surfaces — either as a sudden emotional outburst that confirms the avoidant's worst fears about relationships, or as a quiet, gradual withdrawal that mirrors the avoidant's own pattern." },
+      later: { title: "Long Term", body: "Long-term, this pairing tends to stabilize into one of two outcomes. The first is a functional but emotionally shallow partnership where the fearful-avoidant has gradually suppressed their need for closeness to match the avoidant's level — a kind of relationship-level trauma response. The second is that the fearful-avoidant eventually reaches a breaking point — an awareness that they have been contracting themselves to fit a relationship that cannot hold them — and leaves. Growth is possible if the dismissive-avoidant can be reached at the level of acknowledging that emotional intimacy is a need, not a weakness. That is a significant ask for someone who has built an entire identity around not having needs." }
+    },
+    strengths: ["Both understand the need for space in a way that neither crowds the other", "Neither partner overwhelms the other with emotional demands", "Low-pressure dynamic that can provide real relief from more turbulent pairings", "Genuine growth potential if both partners commit to vulnerability work"],
+    challenges: ["Intimacy rarely deepens past the comfortable surface the avoidant has established", "Fearful-avoidant's bids for closeness are frequently deflected or ignored", "Neither partner models vulnerability — so neither experiences it", "Emotional distance gradually becomes the relationship's default operating mode"],
+    tip: "For this pairing to reach its potential, both partners need to develop the capacity for vulnerability — the avoidant by learning to let people in, the fearful-avoidant by learning that closeness with this specific person is actually safe. That is slow, deliberate work best done with individual therapy running alongside the relationship.",
+    sentence: "One has walled off the need for love. The other both craves and fears it. Neither has the key to the door between them."
+  },
+  "fearful-fearful": {
+    title: "Fearful-Avoidant + Fearful-Avoidant", subtitle: "The most turbulent pairing — and the most transformative.",
+    scores: { chemistry: 88, communication: 42, longevity: 40, growth: 70 },
+    overview: ["Two fearful-avoidant partners recognize each other with a depth and immediacy that is almost startling. They understand the contradiction of wanting love and fearing it — not intellectually, but in their bones. The initial connection is often one of the most intense either person has ever experienced: finally, someone who understands.", "But the relationship tends to be turbulent in ways that are hard to explain to outsiders. Both partners oscillate between approach and avoidance, meaning the push-pull dynamic runs in both directions simultaneously and unpredictably — when one is reaching for closeness, the other is pulling away, and these cycles can reverse within the same conversation."],
+    stages: {
+      early: { title: "Early Stage", body: "The initial connection is electric and overwhelming in a way that feels both profound and destabilizing. Two people who have both spent their lives feeling fundamentally misunderstood suddenly feel completely, almost perfectly seen. The depth of recognition is intoxicating — they understand each other's contradictions in a way no one else ever has. But within weeks the approach-avoidance cycle kicks in for both people simultaneously, creating a dizzying pattern: one day they are the closest two people have ever been, talking until 4am about everything; the next, both have gone silent without explanation. Neither understands what just happened. Both are frightened by how much this already matters." },
+      middle: { title: "Middle Stage", body: "The middle stage of this pairing is what therapists sometimes describe as relational chaos — not because either person is malicious, but because both are running the same fear-based programming in overlapping, conflicting patterns. Intense closeness is followed by sudden distance. Deep vulnerability is followed by inexplicable emotional shutdown. Both partners self-sabotage — usually right when things are going the best. Both interpret the other's fear-driven behavior as rejection, confirming their deepest belief that they are too much and not enough simultaneously. Both trigger each other's wounds with remarkable precision, often without meaning to. If both partners have self-awareness, are in therapy, and are committed to naming what is happening rather than acting it out — this stage can be the most transformative relational experience of either person's life." },
+      later: { title: "Long Term", body: "Long-term, this is one of the rarest pairings to sustain — the volatility and mutual triggering of the middle stages ends many of these relationships before they reach the stability that is theoretically possible. But for the pairs who do make it through — who fight for the relationship against their own fear, do the therapeutic work, and build a shared language for their patterns — what remains can be genuinely extraordinary. Two people who understand each other's shadows with profound, earned intimacy. Two people who know exactly what it cost to stay. Two people who built something neither believed was possible for them. That outcome is real. It just requires more from both people than almost any other pairing." }
+    },
+    strengths: ["Profound mutual recognition and empathy that goes beyond words", "Both understand the other's contradictions without explanation", "Intense emotional bond when they reach periods of stability", "Neither judges the other for the fears that drive their behavior"],
+    challenges: ["Emotional chaos and unpredictability as the relationship's default operating mode", "Both partners self-sabotage simultaneously — usually at the best moments", "Extreme emotional highs and lows that are exhausting to sustain", "Neither partner can consistently provide the stable base the other needs"],
+    tip: "This pairing can be beautiful — two people healing together who genuinely understand each other's wounds. But it requires extraordinary self-awareness, commitment, and individual therapy for both. It works best when both people have done enough healing to offer each other at least moments of steadiness rather than a constant mutual storm.",
+    sentence: "Two people who understand each other's wounds with extraordinary clarity — and keep reopening them anyway."
+  }
+};
+
+
+function getKey(a, b) {
+  const order = ['secure','anxious','avoidant','fearful'];
+  const i = order.indexOf(a), j = order.indexOf(b);
+  return i <= j ? `${a}-${b}` : `${b}-${a}`;
+}
+
+function selectStyle(side, style, btn) {
+  // Deselect others on this side
+  const sideClass = side === 'A' ? 0 : 1;
+  const allSides = document.querySelectorAll('.selector-side');
+  allSides[sideClass].querySelectorAll('.style-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+
+  if (side === 'A') mixA = style;
+  else mixB = style;
+
+  if (mixA && mixB) showMix();
+}
+
+function showMix() {
+  const key = getKey(mixA, mixB);
+  const mix = MIXES[key];
+  if (!mix) return;
+
+  const scoreLevel = (v) => v >= 80 ? 'high' : v >= 60 ? 'medium' : 'low';
+
+  const html = `
+    <div class="compat-header">
+      <h2 class="compat-title">${mix.title}</h2>
+      <p class="compat-subtitle">${mix.subtitle}</p>
+    </div>
+
+    <div class="compat-meter">
+      <div class="compat-meter-label">Compatibility Breakdown</div>
+      <div class="compat-bars">
+        <div class="compat-bar-row">
+          <div class="compat-bar-name">Chemistry</div>
+          <div class="compat-bar-bg"><div class="compat-bar-fill ${scoreLevel(mix.scores.chemistry)}" data-w="${mix.scores.chemistry}"></div></div>
+          <div class="compat-bar-pct">${mix.scores.chemistry}%</div>
+        </div>
+        <div class="compat-bar-row">
+          <div class="compat-bar-name">Communication</div>
+          <div class="compat-bar-bg"><div class="compat-bar-fill ${scoreLevel(mix.scores.communication)}" data-w="${mix.scores.communication}"></div></div>
+          <div class="compat-bar-pct">${mix.scores.communication}%</div>
+        </div>
+        <div class="compat-bar-row">
+          <div class="compat-bar-name">Longevity</div>
+          <div class="compat-bar-bg"><div class="compat-bar-fill ${scoreLevel(mix.scores.longevity)}" data-w="${mix.scores.longevity}"></div></div>
+          <div class="compat-bar-pct">${mix.scores.longevity}%</div>
+        </div>
+        <div class="compat-bar-row">
+          <div class="compat-bar-name">Growth Potential</div>
+          <div class="compat-bar-bg"><div class="compat-bar-fill ${scoreLevel(mix.scores.growth)}" data-w="${mix.scores.growth}"></div></div>
+          <div class="compat-bar-pct">${mix.scores.growth}%</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mix-section">
+      <h3>What this pairing looks like</h3>
+      ${mix.overview.map(p => `<p>${p}</p>`).join('')}
+    </div>
+
+    <div class="stages-row">
+      ${["early","middle","later"].map(s => `
+      <div class="stage-card">
+        <div class="stage-label">${mix.stages[s].title}</div>
+        <p>${mix.stages[s].body}</p>
+      </div>`).join('')}
+    </div>
+
+    <div class="strength-weakness">
+      <div class="sw-card strengths">
+        <h4>Strengths</h4>
+        <div class="sw-list">${mix.strengths.map(s => `<div class="sw-item"><div class="sw-dot"></div><span>${s}</span></div>`).join('')}</div>
+      </div>
+      <div class="sw-card challenges">
+        <h4>Challenges</h4>
+        <div class="sw-list">${mix.challenges.map(s => `<div class="sw-item"><div class="sw-dot"></div><span>${s}</span></div>`).join('')}</div>
+      </div>
+    </div>
+
+    <div class="tip-card">
+      <h4>The truth about this pairing</h4>
+      <p>${mix.tip}</p>
+    </div>
+
+    <div style="background:linear-gradient(135deg,rgba(196,113,74,0.08),rgba(155,143,176,0.08));border-radius:16px;padding:1.5rem 1.8rem;border:1px solid rgba(196,113,74,0.15);margin-bottom:0.5rem;text-align:center;">
+      <p style="font-family:'Playfair Display',serif;font-size:0.95rem;font-style:italic;line-height:1.7;color:var(--deep);margin:0;">${mix.sentence || ""}</p>
+    </div>
+  `;
+
+  const el = document.getElementById('mix-result');
+  el.innerHTML = html;
+  el.classList.remove('hidden');
+  document.getElementById('mix-prompt').style.display = 'none';
+
+  // Animate bars
+  setTimeout(() => {
+    el.querySelectorAll('.compat-bar-fill').forEach(b => b.style.width = b.dataset.w + '%');
+  }, 200);
+
+  // Scroll to result
+  setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+}
+
+
+/* ─── MATCH WIDGET ─── */
+let matchGender = null, matchMyStyle = null, matchOtherStyle = null;
+const STYLE_NAMES = { secure:"Secure", anxious:"Anxious", avoidant:"Avoidant", fearful:"Fearful-Avoidant" };
+
+function matchSetGender(gender, btn) {
+  document.querySelectorAll('.gender-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  matchGender = gender;
+  setTimeout(() => {
+    document.getElementById('match-step-1').classList.remove('active');
+    document.getElementById('match-step-2').classList.add('active');
+  }, 220);
+}
+function matchSetOther(style) {
+  matchOtherStyle = style;
+  buildMatchResult();
+  document.getElementById('match-step-2').classList.remove('active');
+  document.getElementById('match-step-3').classList.add('active');
+}
+function matchBack() {
+  document.getElementById('match-step-2').classList.remove('active');
+  document.getElementById('match-step-1').classList.add('active');
+}
+function matchReset() {
+  matchGender = null; matchOtherStyle = null;
+  document.querySelectorAll('.match-step').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.gender-btn').forEach(b => b.classList.remove('selected'));
+  document.getElementById('match-step-1').classList.add('active');
+  document.getElementById('match-result-content').innerHTML = '';
+}
+
+function buildMatchResult() {
+  const me = matchMyStyle, them = matchOtherStyle, g = matchGender;
+  const key = getKey(me, them);
+  const base = MIXES[key];
+  if (!base) return;
+  const gData = MATCH_GENDER_DATA[me] && MATCH_GENDER_DATA[me][them] ? MATCH_GENDER_DATA[me][them](g) : null;
+  const c = gData || { subtitle: base.subtitle, overview: base.overview, early: base.stages.early.body, middle: base.stages.middle.body, later: base.stages.later.body, strengths: base.strengths, challenges: base.challenges, tip: base.tip, sentence: "Every pairing holds the seeds of growth — if both people are willing to look honestly at themselves." };
+  const sl = v => v >= 80 ? 'high' : v >= 60 ? 'medium' : 'low';
+  document.getElementById('match-result-content').innerHTML = `
+    <div class="match-result-header">
+      <div class="match-pair-title">${STYLE_NAMES[me]} + ${STYLE_NAMES[them]}</div>
+      <div class="match-pair-sub">${c.subtitle}</div>
+    </div>
+    <div class="match-compat-section">
+      <div class="compat-meter-label">Compatibility Breakdown</div>
+      <div class="compat-bars">
+        ${[['Chemistry',base.scores.chemistry],['Communication',base.scores.communication],['Longevity',base.scores.longevity],['Growth Potential',base.scores.growth]].map(([l,v])=>`
+        <div class="compat-bar-row"><div class="compat-bar-name">${l}</div><div class="compat-bar-bg"><div class="compat-bar-fill ${sl(v)}" data-w="${v}" style="width:0"></div></div><div class="compat-bar-pct">${v}%</div></div>`).join('')}
+      </div>
+    </div>
+    <div class="match-dynamic" style="margin-bottom:1.2rem">
+      <h4>What this pairing looks like</h4>
+      ${c.overview.map(p=>`<p>${p}</p>`).join('')}
+    </div>
+    <div class="match-stage-cards">
+      <div class="match-stage-card"><div class="match-stage-label">Early Stage</div><p>${c.early}</p></div>
+      <div class="match-stage-card"><div class="match-stage-label">Middle Stage</div><p>${c.middle}</p></div>
+      <div class="match-stage-card"><div class="match-stage-label">Long Term</div><p>${c.later}</p></div>
+    </div>
+    <div class="match-sw">
+      <div class="sw-card strengths"><h4>Strengths</h4><div class="sw-list">${c.strengths.map(s=>`<div class="sw-item"><div class="sw-dot"></div><span>${s}</span></div>`).join('')}</div></div>
+      <div class="sw-card challenges"><h4>Challenges</h4><div class="sw-list">${c.challenges.map(s=>`<div class="sw-item"><div class="sw-dot"></div><span>${s}</span></div>`).join('')}</div></div>
+    </div>
+    <div class="match-tip"><h4>The truth about this pairing</h4><p>${c.tip}</p></div>
+    <div class="match-sentence"><p>${c.sentence}</p></div>
+  `;
+  setTimeout(() => document.querySelectorAll('#match-result-content .compat-bar-fill').forEach(b => b.style.width = b.dataset.w + '%'), 300);
+}
+
+const MATCH_GENDER_DATA = {
+  fearful: {
+    avoidant: (g) => {
+      const isF = g === 'female';
+      return {
+        subtitle: isF ? "She craves love and fears it — he has locked love away entirely." : "He craves love and fears it — she has locked love away entirely.",
+        overview: [
+          isF ? "She is drawn to his calm self-sufficiency — he feels safe because he will not smother her. He is drawn to her depth and warmth, something rare and real to him. But what attracts them is exactly what will later hurt them." : "He is drawn to her calm self-sufficiency — she feels safe because she will not smother him. She is drawn to his depth and warmth, something rare and real to her. But what attracts them is exactly what will later hurt them.",
+          "The fearful-avoidant craves reassurance but feels ashamed of needing it. The dismissive-avoidant is wired to withhold it — not from cruelty, but because emotional neediness genuinely overwhelms them. This gap becomes the defining wound of the relationship."
+        ],
+        early: isF ? "Early on, she feels unusually safe with him — he does not smother her, and that feels like freedom. He is intrigued by her warmth and depth. The connection feels electric. Neither sees the full picture yet: she does not know how much she will need from him, and he does not know how little he is wired to give." : "Early on, he feels unusually safe with her — she does not smother him, and that feels like freedom. She is intrigued by his warmth and depth. The connection feels electric. Neither sees the full picture yet: he does not know how much he will need from her, and she does not know how little she is wired to give.",
+        middle: isF ? "This is where the relationship becomes painful. She reaches for closeness — sometimes desperately, sometimes subtly — and he retreats. His distance triggers her abandonment wound. She escalates; he withdraws further. She begins to feel she is too much. He begins to feel she is chaos. Both are confirming each other's deepest fears without realizing it." : "This is where the relationship becomes painful. He reaches for closeness — sometimes desperately, sometimes subtly — and she retreats. Her distance triggers his abandonment wound. He escalates; she withdraws further. He begins to feel he is too much. She begins to feel he is chaos. Both are confirming each other's deepest fears without realizing it.",
+        later: isF ? "Long term, she often shifts toward anxious behaviors she has never shown before — over-texting, seeking constant validation, feeling desperate. And the more anxious she becomes, the more he shuts down. They end up drawing out the worst version of each other. The relationship either ends in a painful explosion or a slow, hollow fade where both feel completely misunderstood." : "Long term, he often shifts toward anxious behaviors he has never shown before — over-texting, seeking constant validation, feeling desperate. And the more anxious he becomes, the more she shuts down. They end up drawing out the worst version of each other. The relationship either ends in a painful explosion or a slow, hollow fade where both feel completely misunderstood.",
+        strengths: ["Deep initial chemistry and magnetic attraction", "Fearful-avoidant's emotional range balances the avoidant's flatness", "Genuine growth is possible if both are in active therapy", "A mirror that forces both people to face their own patterns"],
+        challenges: ["Reassurance gap — one desperately needs it, one cannot give it", "Fearful-avoidant slowly becomes more anxious in this dynamic", "Avoidant becomes even more closed off as intensity increases", "Almost always out of sync — when one wants closeness, the other needs space"],
+        tip: "This pairing requires both people to be in active, consistent therapy. The fearful-avoidant must learn to self-soothe rather than seek external reassurance. The dismissive-avoidant must acknowledge that emotional availability is not weakness — it is the foundation of any real relationship. Without both of those things happening simultaneously, this pairing becomes a place where both people's wounds are repeatedly activated rather than healed.",
+        sentence: isF ? "She is desperate to be truly seen and loved — and he is wired to make sure no one ever truly sees him. They will spend the relationship as ships passing in the night, each confirming the other's deepest fear." : "He is desperate to be truly seen and loved — and she is wired to make sure no one ever truly sees her. They will spend the relationship as ships passing in the night, each confirming the other's deepest fear."
+      };
+    },
+    anxious: (g) => {
+      const isF = g === 'female';
+      return {
+        subtitle: isF ? "She wants love and fears it — he wants love and is terrified of losing it." : "He wants love and fears it — she wants love and is terrified of losing it.",
+        overview: [
+          "Both partners share a deep hunger for emotional intimacy. The fearful-avoidant is terrified of it; the anxious partner is terrified of its absence. The result is a dance of approach and retreat that feels simultaneously like the most understanding relationship either has ever had — and the most painful.",
+          "At its peak, this pairing creates extraordinary emotional depth. At its worst, it creates a hot-and-cold cycle that leaves both partners exhausted and confused about what the other actually wants."
+        ],
+        early: isF ? "She feels immediately seen by him — he is warm, present, emotionally available in a way that feels almost too good to be real. He loves her intensity and willingness to love fully. The connection is fast and deep. But within weeks, her deactivation begins. She goes quiet, pulls back without explanation. His abandonment panic fires immediately, and he starts reaching harder." : "He feels immediately seen by her — she is warm, present, emotionally available in a way that feels almost too good to be real. She loves his intensity and willingness to love fully. The connection is fast and deep. But within weeks, his deactivation begins. He goes quiet, pulls back without explanation. Her abandonment panic fires immediately, and she starts reaching harder.",
+        middle: isF ? "The middle stage is defined by hot and cold cycles that are particularly disorienting for him. She goes deep and then disappears; is vulnerable and then shuts down completely. For him, whose greatest fear is abandonment, her inconsistency is agonizing. He pursues harder; she retreats further. She feels suffocated by his need; he feels rejected by her distance. Both are in real pain and neither fully understands why." : "The middle stage is defined by hot and cold cycles that are particularly disorienting for her. He goes deep and then disappears; is vulnerable and then shuts down completely. For her, whose greatest fear is abandonment, his inconsistency is agonizing. She pursues harder; he retreats further. He feels suffocated by her need; she feels rejected by his distance. Both are in real pain and neither fully understands why.",
+        later: isF ? "Long term requires both people doing serious work outside the relationship. She must expand her window of tolerance for intimacy through trauma-informed therapy. He must develop self-regulation and tolerance for uncertainty — learning to sit with the discomfort of need without acting on it. If both do this work simultaneously, the depth of understanding between them becomes something extraordinary. Without it, the relationship slowly collapses under its own emotional weight." : "Long term requires both people doing serious work outside the relationship. He must expand his window of tolerance for intimacy through trauma-informed therapy. She must develop self-regulation and tolerance for uncertainty. If both do this work simultaneously, the depth of understanding between them becomes something extraordinary. Without it, the relationship slowly collapses under its own emotional weight.",
+        strengths: ["Both are emotionally expressive and deeply feeling", "Profound mutual recognition — both know what it means to love and hurt simultaneously", "Strong initial bond and extraordinary intensity of connection", "Both are deeply motivated to make it work"],
+        challenges: ["Hot and cold cycles are deeply disorienting and exhausting", "Fearful-avoidant's inconsistency constantly activates the anxious partner's wounds", "Anxious partner's pursuit triggers the fearful-avoidant's deactivation response", "Neither can be the stable base the other needs"],
+        tip: "This pairing works only when both people are in active therapy and developing self-regulation skills outside the relationship. The relationship itself cannot carry the healing — it will collapse under that weight. Both people need to grow individually enough that they can meet each other in the middle rather than constantly missing each other in opposite directions.",
+        sentence: isF ? "She runs when love gets close — and he runs harder toward love when it starts to leave. Two people who both desperately want the same thing, missing each other in perfectly opposite ways." : "He runs when love gets close — and she runs harder toward love when it starts to leave. Two people who both desperately want the same thing, missing each other in perfectly opposite ways."
+      };
+    }
+  },
+  anxious: {
+    avoidant: (g) => {
+      const isF = g === 'female';
+      return {
+        subtitle: isF ? "She pursues; he retreats. The most common — and most painful — dance in adult relationships." : "He pursues; she retreats. The most common — and most painful — dance in adult relationships.",
+        overview: [
+          "This is the pairing that attachment researchers write entire books about. The chemistry is explosive — the anxious partner finds the avoidant's cool independence irresistibly magnetic; the avoidant finds the anxious partner's warmth and desire flattering. Both misread each other completely.",
+          "What they mistake for passion is actually the anxiety of an unresolvable dynamic — a trauma bond choreographed in childhood, playing out in adult form."
+        ],
+        early: isF ? "She is drawn to his self-sufficiency and calm — finally, someone who does not need her every second. He is drawn to her warmth and how fully she wants to love. Early stages feel like a perfect match. But the push-pull begins almost immediately. She texts; he responds hours later. She reads into silences; he cannot understand why. Both mistake the nervous tension for chemistry." : "He is drawn to her self-sufficiency and calm — finally, someone who will not cling. She is drawn to his warmth and how fully he wants to love. Early stages feel like a perfect match. But the push-pull begins almost immediately. He texts; she responds hours later. He reads into silences; she cannot understand why. Both mistake the nervous tension for chemistry.",
+        middle: isF ? "The pursue-withdraw cycle is now running on autopilot. She escalates bids for connection — more texts, more questions, more need for reassurance. He withdraws to regulate. His withdrawal triggers her abandonment panic, which makes her pursue harder. Her pursuit triggers his suffocation response, which makes him withdraw further. Both are exhausted. Both blame the other. Neither sees that they are enacting a pattern written long before they met." : "The pursue-withdraw cycle is now running on autopilot. He escalates bids for connection — more texts, more questions, more need for reassurance. She withdraws to regulate. Her withdrawal triggers his abandonment panic, which makes him pursue harder. His pursuit triggers her suffocation response, which makes her withdraw further. Both are exhausted. Both blame the other. Neither sees that they are enacting a pattern written long before they met.",
+        later: isF ? "Without a real pattern-break — therapy, deep self-awareness, or an honest conversation about the dynamic — this pairing tends to either end painfully or settle into a hollow coexistence where she feels perpetually abandoned and he feels perpetually cornered. The version where it works requires her to stop pursuing and start self-regulating, and him to stop withdrawing and start showing up. Both changes need to happen simultaneously — that is what makes it so rare." : "Without a real pattern-break — therapy, deep self-awareness, or an honest conversation about the dynamic — this pairing tends to either end painfully or settle into a hollow coexistence where he feels perpetually abandoned and she feels perpetually cornered. The version where it works requires him to stop pursuing and start self-regulating, and her to stop withdrawing and start showing up. Both changes need to happen simultaneously — that is what makes it so rare.",
+        strengths: ["Intense and undeniable initial chemistry", "Anxious partner helps the avoidant access buried emotions", "Avoidant partner helps anxious partner build tolerance for space", "Both can grow enormously if they choose to"],
+        challenges: ["The pursue-withdraw cycle is deeply entrenched and automatic", "Anxious partner reads distance as rejection and escalates", "Avoidant partner reads pursuit as suffocation and withdraws", "High risk of emotional exhaustion, resentment, and eventual collapse"],
+        tip: "Both partners are acting out childhood survival strategies — not attacking each other. The anxious partner's pursuit says: do not leave me. The avoidant's withdrawal says: do not consume me. Naming these underlying fears out loud — rather than acting them out — is the only way through. Couples therapy is not a last resort for this pairing; it is the path.",
+        sentence: isF ? "She has been trained by old wounds to reach harder for love when it pulls away — and he has been trained to pull away harder when love reaches for him. Until both see the dance, they cannot choose to stop dancing." : "He has been trained by old wounds to reach harder for love when it pulls away — and she has been trained to pull away harder when love reaches for him. Until both see the dance, they cannot choose to stop dancing."
+      };
+    }
+  },
+  avoidant: {
+    anxious: (g) => {
+      const isF = g === 'female';
+      return {
+        subtitle: isF ? "She retreats; he pursues. The most common — and most painful — dance in adult relationships." : "He retreats; she pursues. The most common — and most painful — dance in adult relationships.",
+        overview: [
+          "This is the anxious-avoidant pairing — the most studied dynamic in attachment research. The chemistry is explosive and the dynamic is almost perfectly interlocking, which is precisely what makes it so difficult to escape.",
+          "The avoidant's distance is catnip to the anxious partner's nervous system, and the anxious partner's pursuit confirms everything the avoidant believes about why closeness is dangerous."
+        ],
+        early: isF ? "She finds his warmth and intensity flattering — finally, someone who really wants her. He is drawn to her confidence and self-sufficiency. Early on, her independence feels like relief rather than rejection. But the push-pull emerges quickly: she creates distance unconsciously; he reads it as rejection and reaches harder. She finds his reaching overwhelming; she creates more distance." : "He finds her warmth and intensity flattering — finally, someone who really wants him. She is drawn to his confidence and self-sufficiency. Early on, his independence feels like relief rather than rejection. But the push-pull emerges quickly: he creates distance unconsciously; she reads it as rejection and reaches harder. He finds her reaching overwhelming; he creates more distance.",
+        middle: isF ? "The pursue-withdraw cycle is now the entire relationship. His anxiety escalates with every distance she creates. Her avoidance deepens with every bid he makes. Both are enacting wounds from long before they met — and both feel misunderstood, exhausted, and resentful. She feels smothered by someone she cares about. He feels perpetually abandoned by someone who stays." : "The pursue-withdraw cycle is now the entire relationship. Her anxiety escalates with every distance he creates. His avoidance deepens with every bid she makes. Both are enacting wounds from long before they met — and both feel misunderstood, exhausted, and resentful. He feels smothered by someone he cares about. She feels perpetually abandoned by someone who stays.",
+        later: isF ? "Long term, this pairing either collapses under the weight of the cycle or undergoes a profound shift when both partners simultaneously recognize the pattern. She must learn that emotional availability is not the same as losing herself. He must learn that self-regulation — rather than pursuit — is what actually creates security. Without both shifts happening at once, the dynamic tends to persist until one person breaks." : "Long term, this pairing either collapses under the weight of the cycle or undergoes a profound shift when both partners simultaneously recognize the pattern. He must learn that emotional availability is not the same as losing himself. She must learn that self-regulation — rather than pursuit — is what actually creates security. Without both shifts happening at once, the dynamic tends to persist until one person breaks.",
+        strengths: ["Intense initial chemistry and genuine attraction", "Each partner helps the other face their edge", "Avoidant partner helps anxious partner build tolerance for space", "Anxious partner draws out emotional depth the avoidant has suppressed"],
+        challenges: ["Pursue-withdraw is entrenched and automatic", "Avoidant reads pursuit as suffocation", "Anxious partner reads distance as abandonment", "Both trigger each other's deepest wounds without meaning to"],
+        tip: "The pattern is not a character flaw in either person — it is two nervous systems doing exactly what they were wired to do. The work is recognizing the pattern in real time and making a different choice. That requires both individual therapy and the willingness to be honest with each other about what is actually happening beneath the surface.",
+        sentence: isF ? "She has been trained by old wounds to pull away when love gets close — and he has been trained to reach harder when love starts to leave. Until both see the dance, they cannot choose to stop dancing." : "He has been trained by old wounds to pull away when love gets close — and she has been trained to reach harder when love starts to leave. Until both see the dance, they cannot choose to stop dancing."
+      };
+    }
+  }
+};
+
 </script>
 </body>
 </html>
